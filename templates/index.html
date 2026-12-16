@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro-CRM Inmobiliario | RE/MAX Momentum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366; /* Azul RE/MAX */
+            --primary-dark: #002244;
+            --accent: #DC143C;  /* Rojo RE/MAX */
+            --bg-main: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 1.5rem 1rem;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .brand-pill {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Navegación por Pestañas */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: #e2e8f0;
+            padding: 0.35rem;
+            border-radius: 8px;
+        }
+
+        .nav-tab {
+            text-decoration: none;
+            padding: 0.55rem 1.15rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .tab-count {
+            background: #f1f5f9;
+            color: var(--primary);
+            padding: 0.1rem 0.45rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: 0.35rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+            .card-sticky {
+                position: static !important;
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            height: fit-content;
+        }
+
+        .card-sticky {
+            position: sticky;
+            top: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Bloque sticky del Buscador de Captaciones (Matchmaking) */
+        .sticky-search-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--surface);
+            padding-top: 0.25rem;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sticky-search-header h2 {
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .sticky-search-header .filter-bar {
+            margin-bottom: 0.35rem;
+        }
+
+        /* Banner contextual cuando se entra desde un Lead */
+        .match-context-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid var(--primary);
+            border-radius: 6px;
+            padding: 0.6rem 0.85rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.82rem;
+        }
+
+        .match-context-info {
+            color: var(--text-main);
+        }
+
+        .match-context-info strong {
+            color: var(--primary);
+        }
+
+        .match-context-req {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            display: block;
+            margin-top: 0.1rem;
+        }
+
+        .btn-back-leads {
+            text-decoration: none;
+            background: var(--primary);
+            color: white;
+            padding: 0.32rem 0.7rem;
+            border-radius: 5px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .btn-back-leads:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Bloques plegables para agregar / editar asesor dentro de la misma pestaña */
+        .advisor-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 0.7rem 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .advisor-toggle {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+        }
+
+        .advisor-toggle:hover {
+            color: var(--accent);
+        }
+
+        .advisor-form-panel {
+            display: none;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .advisor-form-panel.open {
+            display: block;
+        }
+
+        .code-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 0.58rem;
+            background-color: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #115e59;
+        }
+
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.6rem 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.72rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Barra de búsqueda y filtros */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+            background: #f8fafc;
+            padding: 0.85rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .filter-bar input[type="text"] {
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .filter-bar select,
+        .filter-bar input[type="number"] {
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .btn-search {
+            padding: 0.6rem 1.1rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .btn-clear {
+            padding: 0.6rem 0.9rem;
+            background-color: #e2e8f0;
+            color: #475569;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.86rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 0.7rem 0.85rem;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.75rem 0.85rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .badge-venta {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-alquiler {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .match-level {
+            display: inline-block;
+            margin-top: 0.35rem;
+            padding: 0.14rem 0.48rem;
+            border-radius: 4px;
+            font-size: 0.71rem;
+            font-weight: 700;
+        }
+
+        .level-ideal {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .level-zona {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .level-alt {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.92rem;
+            white-space: nowrap;
+        }
+
+        .advisor-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .advisor-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .advisor-agency {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn-wa {
+            display: inline-block;
+            margin-top: 0.25rem;
+            padding: 0.2rem 0.55rem;
+            background-color: #16a34a;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        .btn-wa:hover {
+            background-color: #15803d;
+        }
+
+        .row-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-match {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.28rem 0.58rem;
+            white-space: nowrap;
+        }
+
+        .btn-match:hover {
+            background: var(--accent);
+        }
+
+        .btn-edit-row {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .btn-edit-row:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .inline-form {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+        }
+
+        .inline-form input[type="date"] {
+            width: 125px;
+            padding: 0.35rem;
+            font-size: 0.78rem;
+        }
+
+        .inline-form button {
+            padding: 0.38rem 0.65rem;
+            font-size: 0.78rem;
+            background-color: #475569;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .inline-form button:hover {
+            background-color: var(--primary);
+        }
+
+        .btn-del {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.85rem;
+            padding: 0.25rem 0.4rem;
+        }
+
+        .btn-del:hover {
+            color: var(--accent);
+        }
+
+        /* Modal para editar captación */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.65rem;
+            margin-top: 1rem;
+        }
+
+        .btn-cancel {
+            width: 100%;
+            padding: 0.7rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-brand">
+                <h1>Micro-CRM Inmobiliario</h1>
+                <span class="brand-pill">RE/MAX Momentum</span>
+            </div>
+
+            <!-- Selector de Módulos -->
+            <nav class="nav-tabs">
+                <a href="/?tab=clientes" class="nav-tab {% if tab == 'clientes' %}active{% endif %}">
+                    Cartera de Leads <span class="tab-count">{{ clientes|length }}</span>
+                </a>
+                <a href="/?tab=captaciones" class="nav-tab {% if tab == 'captaciones' %}active{% endif %}">
+                    Captaciones / Inventario <span class="tab-count">{{ captaciones|length }}</span>
+                </a>
+            </nav>
+        </header>
+
+        {% if tab == 'clientes' %}
+        <!-- ==================== MÓDULO 1: CARTERA DE CLIENTES ==================== -->
+        <div class="grid-layout">
+            <div class="card card-sticky">
+                <h2>Registrar Lead</h2>
+                <form action="/clientes/crear" method="POST">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" name="nombre" placeholder="Ej. Pedro Pérez" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" name="telefono" placeholder="Ej. 0414-7000000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Origen</label>
+                        <select name="origen" required>
+                            <option value="Marketplace">Marketplace</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Referido">Referido</option>
+                            <option value="Instagram">Instagram</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Requerimiento</label>
+                        <textarea name="requerimiento" placeholder="Tipo, zona y presupuesto..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fecha de Contacto (Opcional)</label>
+                        <input type="date" name="fecha_creacion">
+                    </div>
+                    
+                    <button type="submit" class="btn">Guardar Cliente</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Cartera de Clientes</h2>
+
+                <!-- Buscador de Clientes -->
+                <form action="/" method="GET" class="filter-bar">
+                    <input type="hidden" name="tab" value="clientes">
+                    <input type="text" name="q_cliente" value="{{ q_cliente }}" placeholder="Buscar por nombre, teléfono o requerimiento...">
+                    <button type="submit" class="btn-search">Buscar</button>
+                    {% if q_cliente %}
+                    <a href="/?tab=clientes" class="btn-clear">Limpiar</a>
+                    {% endif %}
+                </form>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Origen</th>
+                                <th>Requerimiento</th>
+                                <th>Estado</th>
+                                <th>Fecha / Ajuste</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cliente in clientes %}
+                            <tr id="cliente-{{ cliente.id }}">
+                                <td>{{ cliente.id }}</td>
+                                <td><strong>{{ cliente.nombre }}</strong></td>
+                                <td>{{ cliente.telefono }}</td>
+                                <td><span class="badge">{{ cliente.origen }}</span></td>
+                                <td>{{ cliente.requerimiento }}</td>
+                                <td>
+                                    <form action="/clientes/{{ cliente.id }}/estado" method="POST">
+                                        <select name="estado" onchange="this.form.submit()" style="padding: 0.25rem; font-size: 0.78rem; width: auto;">
+                                            <option value="En Seguimiento" {% if cliente.estado == 'En Seguimiento' %}selected{% endif %}>En Seguimiento</option>
+                                            <option value="Cita / Visita" {% if cliente.estado == 'Cita / Visita' %}selected{% endif %}>Cita / Visita</option>
+                                            <option value="Negociación" {% if cliente.estado == 'Negociación' %}selected{% endif %}>Negociación</option>
+                                            <option value="Cerrado" {% if cliente.estado == 'Cerrado' %}selected{% endif %}>Cerrado</option>
+                                            <option value="Descartado" {% if cliente.estado == 'Descartado' %}selected{% endif %}>Descartado</option>
+                                        </select>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form action="/clientes/{{ cliente.id }}/editar-fecha" method="POST" class="inline-form">
+                                        <input type="date" name="fecha_creacion" value="{{ cliente.fecha_creacion.strftime('%Y-%m-%d') if cliente.fecha_creacion else '' }}" required>
+                                        <button type="submit">Guardar</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <div class="row-actions">
+                                        <a href="/clientes/{{ cliente.id }}/match" class="btn-match" title="Buscar captaciones compatibles">
+                                            Match
+                                        </a>
+                                        <form action="/clientes/{{ cliente.id }}/eliminar" method="POST" onsubmit="return confirm('¿Eliminar este cliente?');">
+                                            <button type="submit" class="btn-del" title="Eliminar">✕</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                    No se encontraron clientes registrados.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- ==================== MÓDULO 2: INVENTARIO / MATCHMAKING ==================== -->
+        <div class="grid-layout">
+            <div class="card card-sticky">
+                <h2>Nueva Captación</h2>
+
+                <!-- Bloque 1: Registrar un nuevo asesor sin salir de la pestaña -->
+                <div class="advisor-box">
+                    <button type="button" class="advisor-toggle" onclick="togglePanel('advisorCreatePanel', 'advisorCreateIcon')">
+                        <span>+ Registrar Nuevo Asesor</span>
+                        <span id="advisorCreateIcon">▾</span>
+                    </button>
+
+                    <div id="advisorCreatePanel" class="advisor-form-panel">
+                        <div class="code-hint">Código asignado: {{ siguiente_id_asesor }}</div>
+                        <form action="/asesores/crear" method="POST">
+                            <input type="hidden" name="q_propiedad" value="{{ q_propiedad }}">
+                            <input type="hidden" name="accion" value="{{ accion }}">
+                            <input type="hidden" name="precio_max" value="{{ precio_max }}">
+                            {% if cliente_match %}<input type="hidden" name="match_cliente_id" value="{{ cliente_match.id }}">{% endif %}
+                            <div class="form-group">
+                                <label>Nombre del Asesor</label>
+                                <input type="text" name="nombre_completo" placeholder="Ej. Luis Martínez" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono (Opcional)</label>
+                                <input type="text" name="telefono" placeholder="Ej. 04147000000">
+                            </div>
+                            <div class="form-group">
+                                <label>Inmobiliaria / Oficina</label>
+                                <input type="text" name="inmobiliaria_asesor" placeholder="Ej. RE/MAX Momentum o Independiente">
+                            </div>
+                            <button type="submit" class="btn-secondary">Guardar Asesor</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Editar datos de un asesor existente -->
+                <div class="advisor-box">
+                    <button type="button" class="advisor-toggle" onclick="togglePanel('advisorEditPanel', 'advisorEditIcon')">
+                        <span>✎ Editar Asesor Existente</span>
+                        <span id="advisorEditIcon">▾</span>
+                    </button>
+
+                    <div id="advisorEditPanel" class="advisor-form-panel">
+                        <form action="/asesores/editar" method="POST">
+                            <input type="hidden" name="q_propiedad" value="{{ q_propiedad }}">
+                            <input type="hidden" name="accion" value="{{ accion }}">
+                            <input type="hidden" name="precio_max" value="{{ precio_max }}">
+                            {% if cliente_match %}<input type="hidden" name="match_cliente_id" value="{{ cliente_match.id }}">{% endif %}
+                            <div class="form-group">
+                                <label>Seleccionar Asesor</label>
+                                <select id="editAdvisorSelect" name="id_asesor" onchange="cargarDatosAsesor()" required>
+                                    <option value="">-- Elegir asesor --</option>
+                                    {% for asesor in asesores %}
+                                    <option
+                                        value="{{ asesor.id_asesor }}"
+                                        data-nombre="{{ asesor.nombre_completo }}"
+                                        data-telefono="{{ asesor.telefono or '' }}"
+                                        data-inmo="{{ asesor.inmobiliaria_asesor or 'Independiente' }}"
+                                    >
+                                        {{ asesor.nombre_completo }} ({{ asesor.id_asesor }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre Completo</label>
+                                <input type="text" id="editAdvisorNombre" name="nombre_completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="text" id="editAdvisorTelefono" name="telefono" placeholder="Ej. 04147000000">
+                            </div>
+                            <div class="form-group">
+                                <label>Inmobiliaria / Oficina</label>
+                                <input type="text" id="editAdvisorInmo" name="inmobiliaria_asesor">
+                            </div>
+                            <button type="submit" class="btn-secondary">Actualizar Asesor</button>
+                        </form>
+                    </div>
+                </div>
+
+                <form action="/captaciones/crear" method="POST">
+                    <input type="hidden" name="q_propiedad" value="{{ q_propiedad }}">
+                    <input type="hidden" name="precio_max" value="{{ precio_max }}">
+                    {% if cliente_match %}<input type="hidden" name="match_cliente_id" value="{{ cliente_match.id }}">{% endif %}
+
+                    <div class="form-group">
+                        <label>Asesor Captador</label>
+                        <select name="id_asesor" required>
+                            <option value="">-- Seleccionar Asesor --</option>
+                            {% for asesor in asesores %}
+                            <option value="{{ asesor.id_asesor }}">
+                                {{ asesor.nombre_completo }} ({{ asesor.id_asesor }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción / Zona del Inmueble</label>
+                        <textarea name="propiedad" placeholder="Ej. APARTAMENTO EN BARRIO OBRERO 3 HAB 2 BAÑOS..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Operación</label>
+                        <select name="accion" required>
+                            <option value="VENTA">VENTA</option>
+                            <option value="ALQUILER">ALQUILER</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monto ($ USD)</label>
+                        <input type="number" step="0.01" name="monto" placeholder="Ej. 45000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Publicada en Redes?</label>
+                        <select name="publicada">
+                            <option value="SI">SI</option>
+                            <option value="NO">NO</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn">Agregar al Inventario</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="sticky-search-header">
+                    <h2>Buscador de Captaciones (Matchmaking)</h2>
+
+                    {% if cliente_match %}
+                    <div class="match-context-banner">
+                        <div class="match-context-info">
+                            Match para: <strong>{{ cliente_match.nombre }}</strong> ({{ cliente_match.telefono }})
+                            <span class="match-context-req">Requerimiento: {{ cliente_match.requerimiento }}</span>
+                        </div>
+                        <a href="/?tab=clientes#cliente-{{ cliente_match.id }}" class="btn-back-leads">
+                            ← Volver a Leads
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    <!-- Filtros de Matchmaking fijos al hacer scroll -->
+                    <form action="/" method="GET" class="filter-bar">
+                        <input type="hidden" name="tab" value="captaciones">
+                        {% if cliente_match %}
+                        <input type="hidden" name="match_cliente_id" value="{{ cliente_match.id }}">
+                        {% endif %}
+                        <input type="text" name="q_propiedad" value="{{ q_propiedad }}" placeholder="Ej. Apartamento en Las Acacias de 40.000, Casa en Táriba o asesor...">
+                        
+                        <select name="accion">
+                            <option value="">Operación (Todas)</option>
+                            <option value="VENTA" {% if accion == 'VENTA' %}selected{% endif %}>VENTA</option>
+                            <option value="ALQUILER" {% if accion == 'ALQUILER' %}selected{% endif %}>ALQUILER</option>
+                        </select>
+
+                        <input type="number" name="precio_max" value="{{ precio_max }}" placeholder="Tope Máx ($)">
+                        
+                        <button type="submit" class="btn-search">Filtrar</button>
+                        {% if q_propiedad or accion or precio_max or cliente_match %}
+                        <a href="/?tab=captaciones" class="btn-clear">Limpiar</a>
+                        {% endif %}
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Inmueble / Descripción</th>
+                                <th>Operación</th>
+                                <th>Monto</th>
+                                <th>Asesor / Contacto</th>
+                                <th>Pub.</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cap in captaciones %}
+                            <tr>
+                                <td style="max-width: 420px;">
+                                    <strong>{{ cap.propiedad }}</strong>
+                                    {% if cap.nivel_match %}
+                                    <div>
+                                        <span class="match-level {% if 'ideal' in cap.nivel_match %}level-ideal{% elif 'zona' in cap.nivel_match|lower %}level-zona{% else %}level-alt{% endif %}">
+                                            {{ cap.nivel_match }}
+                                        </span>
+                                    </div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge {% if 'VENTA' in cap.accion %}badge-venta{% else %}badge-alquiler{% endif %}">
+                                        {{ cap.accion }}
+                                    </span>
+                                </td>
+                                <td class="price-tag">
+                                    ${{ "{:,.0f}".format(cap.monto).replace(",", ".") if cap.monto else "0" }}
+                                </td>
+                                <td>
+                                    <div class="advisor-info">
+                                        <span class="advisor-name">
+                                            {{ cap.asesor.nombre_completo if cap.asesor else cap.id_asesor }}
+                                        </span>
+                                        <span class="advisor-agency">
+                                            {{ cap.asesor.inmobiliaria_asesor if cap.asesor else '' }} ({{ cap.id_asesor }})
+                                        </span>
+                                        {% if cap.asesor and cap.asesor.telefono %}
+                                        <a href="https://wa.me/58{{ cap.asesor.telefono }}" target="_blank" class="btn-wa">
+                                            WhatsApp: 0{{ cap.asesor.telefono }}
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                                <td><span class="badge">{{ cap.publicada }}</span></td>
+                                <td>
+                                    <div class="row-actions">
+                                        <button
+                                            type="button"
+                                            class="btn-edit-row"
+                                            title="Editar captación o precio"
+                                            onclick="abrirModalCaptacion({{ cap.id }})"
+                                        >
+                                            Editar
+                                        </button>
+                                        <form action="/captaciones/{{ cap.id }}/eliminar" method="POST" onsubmit="return confirm('¿Eliminar esta captación del inventario?');">
+                                            <input type="hidden" name="q_propiedad" value="{{ q_propiedad }}">
+                                            <input type="hidden" name="accion" value="{{ accion }}">
+                                            <input type="hidden" name="precio_max" value="{{ precio_max }}">
+                                            {% if cliente_match %}<input type="hidden" name="match_cliente_id" value="{{ cliente_match.id }}">{% endif %}
+                                            <button type="submit" class="btn-del" title="Eliminar">✕</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                    No se encontraron captaciones que coincidan con la búsqueda.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para editar captación y ajustar precio -->
+        <div id="modalCaptacion" class="modal-backdrop" onclick="cerrarModalFondo(event)">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Editar Captación</h3>
+                    <button type="button" class="modal-close" onclick="cerrarModalCaptacion()">✕</button>
+                </div>
+
+                <form id="formEditarCaptacion" method="POST">
+                    <input type="hidden" name="q_propiedad" value="{{ q_propiedad }}">
+                    <input type="hidden" name="filtro_accion" value="{{ accion }}">
+                    <input type="hidden" name="precio_max" value="{{ precio_max }}">
+                    {% if cliente_match %}<input type="hidden" name="match_cliente_id" value="{{ cliente_match.id }}">{% endif %}
+
+                    <div class="form-group">
+                        <label>Asesor Captador</label>
+                        <select id="editCapAsesor" name="id_asesor" required>
+                            {% for asesor in asesores %}
+                            <option value="{{ asesor.id_asesor }}">
+                                {{ asesor.nombre_completo }} ({{ asesor.id_asesor }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción / Zona del Inmueble</label>
+                        <textarea id="editCapPropiedad" name="propiedad" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Operación</label>
+                        <select id="editCapAccion" name="accion" required>
+                            <option value="VENTA">VENTA</option>
+                            <option value="ALQUILER">ALQUILER</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monto ($ USD)</label>
+                        <input type="number" step="0.01" id="editCapMonto" name="monto" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Publicada en Redes?</label>
+                        <select id="editCapPublicada" name="publicada">
+                            <option value="SI">SI</option>
+                            <option value="NO">NO</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="cerrarModalCaptacion()">Cancelar</button>
+                        <button type="submit" class="btn">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const captacionesData = {
+            {% if tab != 'clientes' %}
+                {% for cap in captaciones %}
+                "{{ cap.id }}": {
+                    id_asesor: {{ (cap.id_asesor or '') | tojson }},
+                    propiedad: {{ (cap.propiedad or '') | tojson }},
+                    accion: {{ (cap.accion or 'VENTA') | tojson }},
+                    monto: {{ (cap.monto | float) if cap.monto is not none else 0 }},
+                    publicada: {{ (cap.publicada or 'SI') | tojson }}
+                },
+                {% endfor %}
+            {% endif %}
+        };
+
+        function togglePanel(panelId, iconId) {
+            const panel = document.getElementById(panelId);
+            const icon = document.getElementById(iconId);
+            if (!panel || !icon) return;
+            const isOpen = panel.classList.toggle("open");
+            icon.textContent = isOpen ? "▴" : "▾";
+        }
+
+        function cargarDatosAsesor() {
+            const select = document.getElementById("editAdvisorSelect");
+            if (!select) return;
+            const option = select.options[select.selectedIndex];
+            if (!option || !option.value) return;
+
+            document.getElementById("editAdvisorNombre").value = option.dataset.nombre || "";
+            document.getElementById("editAdvisorTelefono").value = option.dataset.telefono || "";
+            document.getElementById("editAdvisorInmo").value = option.dataset.inmo || "Independiente";
+        }
+
+        function abrirModalCaptacion(captacionId) {
+            const modal = document.getElementById("modalCaptacion");
+            const form = document.getElementById("formEditarCaptacion");
+            const datos = captacionesData[String(captacionId)];
+            if (!modal || !form || !datos) return;
+
+            form.action = `/captaciones/${captacionId}/editar`;
+
+            document.getElementById("editCapAsesor").value = datos.id_asesor || "";
+            document.getElementById("editCapPropiedad").value = datos.propiedad || "";
+
+            const accionVal = String(datos.accion || "VENTA").toUpperCase();
+            document.getElementById("editCapAccion").value = accionVal.includes("ALQUILER") ? "ALQUILER" : "VENTA";
+
+            document.getElementById("editCapMonto").value = datos.monto;
+            document.getElementById("editCapPublicada").value = String(datos.publicada || "SI").toUpperCase() === "NO" ? "NO" : "SI";
+
+            modal.classList.add("open");
+        }
+
+        function cerrarModalCaptacion() {
+            const modal = document.getElementById("modalCaptacion");
+            if (modal) modal.classList.remove("open");
+        }
+
+        function cerrarModalFondo(event) {
+            if (event.target && event.target.id === "modalCaptacion") {
+                cerrarModalCaptacion();
+            }
+        }
+    </script>
+</body>
+</html>
